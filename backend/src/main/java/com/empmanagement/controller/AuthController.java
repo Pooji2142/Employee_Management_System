@@ -1,3 +1,4 @@
+
 package com.empmanagement.controller;
 
 import com.empmanagement.model.AdminUser;
@@ -11,12 +12,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Authentication controller for admin login and session management.
- */
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
 public class AuthController {
 
     private final AdminAuthService adminAuthService;
@@ -29,8 +26,11 @@ public class AuthController {
     public ResponseEntity<Map<String, Object>> login(@RequestBody LoginRequest loginRequest, HttpSession session) {
         Map<String, Object> response = new HashMap<>();
 
-        if (adminAuthService.authenticate(loginRequest.username(), loginRequest.password()).isPresent()) {
-            AdminUser admin = adminAuthService.authenticate(loginRequest.username(), loginRequest.password()).get();
+        var authenticatedAdmin = adminAuthService.authenticate(
+                loginRequest.username(), loginRequest.password());
+
+        if (authenticatedAdmin.isPresent()) {
+            AdminUser admin = authenticatedAdmin.get();
             session.setAttribute("admin", admin);
             response.put("success", true);
             response.put("message", "Login successful");

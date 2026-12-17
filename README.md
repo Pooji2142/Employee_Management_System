@@ -66,7 +66,7 @@ frontend/
 ## Backend Setup
 
 1. Install MySQL and create a database named `employee_management_db`.
-2. Update the database credentials in `backend/src/main/resources/application.properties` if needed.
+2. Supply the variables from `backend/.env.example` to the Spring process or deployment platform. Spring Boot does not automatically load a backend `.env` file.
 3. Run:
 
 ```bash

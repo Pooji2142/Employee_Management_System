@@ -33,7 +33,7 @@ function LoginPage({ onLoginSuccess }) {
           <div className="card shadow-sm">
             <div className="card-body p-4">
               <h2 className="card-title mb-3">Admin Login</h2>
-              <p className="text-muted">Use admin / admin123 to sign in.</p>
+              <p className="text-muted">Enter the configured administrator credentials.</p>
               <form onSubmit={handleSubmit}>
                 <div className="mb-3">
                   <label className="form-label">Username</label>
